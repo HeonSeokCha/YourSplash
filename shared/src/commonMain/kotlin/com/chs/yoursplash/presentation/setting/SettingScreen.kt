@@ -11,7 +11,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.chs.yoursplash.domain.model.LoadQuality
 import com.chs.yoursplash.presentation.ui.theme.Purple500
 import com.chs.yoursplash.util.Constants
 
@@ -88,7 +87,7 @@ fun SettingScreen(
                     }
                 }, title = {
                     Text(
-                        text = state.selectSettingInfo?.first!!,
+                        text = state.selectSettingInfo?.first.orEmpty(),
                         fontSize = 18.sp,
                         color = Color.Black,
                         fontWeight = FontWeight.Bold
@@ -117,7 +116,7 @@ fun SettingScreen(
                                 )
 
                                 Text(
-                                    text = it,
+                                    text = it.name,
                                     fontSize = 16.sp,
                                     color = Color.Black
                                 )

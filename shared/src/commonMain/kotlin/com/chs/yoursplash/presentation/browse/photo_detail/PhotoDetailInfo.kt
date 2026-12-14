@@ -73,7 +73,6 @@ private fun ItemDetailValue(
     }
 }
 
-@OptIn(ExperimentalFlexBoxApi::class)
 @Composable
 private fun RelatedTags(
     list: List<UnSplashTag>?,
@@ -84,7 +83,7 @@ private fun RelatedTags(
             .fillMaxWidth()
             .padding(horizontal = 8.dp)
     ) {
-        if (list?.isNotEmpty() == true) {
+        if (!list.isNullOrEmpty()) {
             Text(
                 text = "Related tags",
             )

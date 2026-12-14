@@ -4,9 +4,9 @@ androidStudioGradlePlugin = "9.5.3"
 compileSdkVersion = "37"
 android-minSdk = "29"
 android-targetSdk = "37"
-componentsResources = "1.12.2"
-foundation = "1.12.2"
-uiToolingPreview = "1.12.2"
+componentsResources = "1.13.0"
+foundation = "1.13.0"
+uiToolingPreview = "1.13.0"
 versionCode = "1"
 versionName = "1.0"
 
@@ -16,11 +16,11 @@ room = "3.0.3"
 kotlin = "2.4.21"
 coroutine = "1.11.0"
 ktor = "3.6.2"
-compose-plugin = "1.12.2"
+compose-plugin = "1.13.0"
 lifecycle = "2.11.0"
 koin = "4.2.2"
 android-paging = "3.5.3"
-coil = "3.6.3"
+coil = "3.7.0"
 sqlite = "2.7.1"
 datastore = "1.3.0"
 kotlinxSerializationCore = "1.13.0"
@@ -37,7 +37,7 @@ lifecycle-viewmodel-nav3 = { module = "org.jetbrains.androidx.lifecycle:lifecycl
 nav3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "nav3Core" }
 lifecycle-viewmodel-compose = { group = "org.jetbrains.androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
 jetbrain-compose-material3-icon = "org.jetbrains.compose.material:material-icons-extended:1.7.3"
-jetbrain-matreial3 = "org.jetbrains.compose.material3:material3:1.9.0"
+jetbrain-matreial3 = "org.jetbrains.compose.material3:material3:1.13.0"
 
 android-paging-common = { module = "androidx.paging:paging-common", version.ref = "android-paging" }
 android-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "android-paging" }
@@ -123,4 +123,4 @@ compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "
 ksp = { id = "com.google.devtools.ksp", version.ref = "kspVersion" }
 room = { id = "androidx.room3", version.ref = "room" }
 konfig = "com.codingfeline.buildkonfig:0.24.1"
-koin-compiler = "io.insert-koin.compiler.plugin:1.2.3"
+koin-compiler = "io.insert-koin.compiler.plugin:1.2.4"

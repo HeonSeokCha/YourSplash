@@ -5,7 +5,11 @@ plugins {
 
 android {
     namespace = "com.chs.yoursplash"
-    compileSdk = libs.versions.compileSdkVersion.get().toInt()
+    compileSdk {
+        version = release(libs.versions.compileSdkVersion.get().toInt()) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.chs.yoursplash"

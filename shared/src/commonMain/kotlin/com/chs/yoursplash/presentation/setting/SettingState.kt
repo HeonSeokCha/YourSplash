@@ -10,6 +10,6 @@ data class SettingState(
     val viewType: ViewType = ViewType.Normal,
     val showDialog: Boolean = false,
     val selectSettingInfo: Pair<String, String>? = null,
-    val settingList: List<String> = emptyList(),
-    val selectValue: String = ""
+    val settingList: List<Enum<*>> = emptyList(),
+    val selectValue: Enum<*>? = null
 )

@@ -45,7 +45,7 @@ class SettingViewModel(
                 _state.update {
                     it.copy(
                         selectSettingInfo = Constants.TITLE_DOWNLOAD_QUALITY,
-                        selectValue = it.downLoadQualityValue.name,
+                        selectValue = it.downLoadQualityValue,
                         settingList = Constants.LOAD_QUALITY_LIST,
                         showDialog = true
                     )
@@ -56,7 +56,7 @@ class SettingViewModel(
                 _state.update {
                     it.copy(
                         selectSettingInfo = Constants.TITLE_WALLPAPER_LOAD_QUALITY,
-                        selectValue = it.wallpaperQualityValue.name,
+                        selectValue = it.wallpaperQualityValue,
                         settingList = Constants.LOAD_QUALITY_LIST,
                         showDialog = true
                     )
@@ -67,7 +67,7 @@ class SettingViewModel(
                 _state.update {
                     it.copy(
                         selectSettingInfo = Constants.TITLE_LOAD_QUALITY,
-                        selectValue = it.loadQualityValue.name,
+                        selectValue = it.loadQualityValue,
                         settingList = Constants.LOAD_QUALITY_LIST,
                         showDialog = true
                     )
@@ -78,7 +78,7 @@ class SettingViewModel(
                 _state.update {
                     it.copy(
                         selectSettingInfo = Constants.TITLE_VIEW_TYPE,
-                        selectValue = it.viewType.name,
+                        selectValue = it.viewType,
                         settingList = Constants.VIEW_TYPE_LIST,
                         showDialog = true
                     )
@@ -86,9 +86,10 @@ class SettingViewModel(
             }
 
             SettingIntent.ClickSave -> {
-                if (_state.value.selectSettingInfo == null) return
+                val key = _state.value.selectSettingInfo?.second ?: return
+                val value = _state.value.selectValue ?: return
 
-                putSettingValue(_state.value.selectSettingInfo!!.second, _state.value.selectValue)
+                putSettingValue(key, value.name)
                 _state.update { it.copy(showDialog = false) }
             }
 

@@ -62,9 +62,9 @@ object Constants {
 
     val SEARCH_ORI_LIST = Orientations.entries.map { it.rawValue to it.icon }
 
-    val LOAD_QUALITY_LIST = LoadQuality.entries.map { it.name }
+    val LOAD_QUALITY_LIST = LoadQuality.entries.toList()
 
-    val VIEW_TYPE_LIST = ViewType.entries.map { it.name }
+    val VIEW_TYPE_LIST = ViewType.entries.toList()
 
     const val COUNT_LOADING_ITEM: Int = 20
 }
