@@ -24,7 +24,7 @@ fun ResponsePhoto.toUnSplashImage(quality: LoadQuality): Photo {
         blurHash = blurHash,
         width = width,
         height = height,
-        urls = urls.toUnSplashImageUrls(quality),
+        url = urls.toUnSplashImageUrls(quality),
         rawUrl = urls.raw,
         user = user.toUnSplashUser(quality)
     )

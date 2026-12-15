@@ -10,7 +10,5 @@ class PutStringPrefUseCase(
     suspend operator fun invoke(
         keyName: String,
         value: String
-    ) {
-        repository.putString(keyName, value)
-    }
+    ) = repository.putString(keyName, value)
 }

@@ -31,7 +31,6 @@ import com.chs.yoursplash.res.text_no_photos
 import com.chs.yoursplash.domain.model.Photo
 import com.chs.yoursplash.presentation.base.ItemEmpty
 import com.chs.yoursplash.presentation.base.ShimmerImage
-import com.chs.yoursplash.presentation.base.UnsplashImage
 import com.chs.yoursplash.presentation.base.shimmer
 import com.chs.yoursplash.util.Constants
 import kotlinx.coroutines.flow.Flow
@@ -112,7 +111,7 @@ fun UserDetailPhotoScreen(
                                 .clickable {
                                     onIntent(UserDetailIntent.ClickPhoto(item.id))
                                 },
-                            model = UnsplashImage(item.rawUrl)
+                            model = item.url
                         )
                     }
                 }
@@ -163,7 +162,7 @@ fun UserDetailPhotoScreen(
                                 .clickable {
                                     onIntent(UserDetailIntent.ClickPhoto(item.id))
                                 },
-                            model = UnsplashImage(item.rawUrl)
+                            model = item.url
                         )
                     }
                 }

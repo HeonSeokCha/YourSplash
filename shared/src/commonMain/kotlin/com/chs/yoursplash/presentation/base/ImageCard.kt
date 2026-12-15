@@ -77,7 +77,7 @@ fun ImageCard(
                     if (photoInfo?.id == null) return@clickable
                     onPhotoClick(photoInfo.id)
                 },
-            model = photoInfo?.let { UnsplashImage(it.rawUrl) }
+            model = photoInfo?.url
         )
     }
 }
