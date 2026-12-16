@@ -44,7 +44,6 @@ fun UserDetailPhotoScreen(
     onIntent: (UserDetailIntent) -> Unit
 ) {
     val pagingItems = photoList.collectAsLazyPagingItems()
-    val lazyVerticalStaggeredState = rememberLazyStaggeredGridState()
     val isEmpty by remember {
         derivedStateOf {
             pagingItems.loadState.refresh is LoadState.NotLoading
