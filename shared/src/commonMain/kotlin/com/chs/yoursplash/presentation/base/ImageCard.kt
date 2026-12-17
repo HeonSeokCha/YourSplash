@@ -12,6 +12,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.chs.yoursplash.domain.model.LoadQuality
 import com.chs.yoursplash.res.Res
 import com.chs.yoursplash.res.lorem_ipsum
 import com.chs.yoursplash.res.text_no_photos
@@ -70,14 +71,16 @@ fun ImageCard(
         ShimmerImage(
             modifier = Modifier
                 .fillMaxWidth()
-                .aspectRatio((photoInfo?.width ?: 16).toFloat() / (photoInfo?.height ?: 9).toFloat())
+                .aspectRatio(
+                    (photoInfo?.width ?: 16).toFloat() / (photoInfo?.height ?: 9).toFloat()
+                )
                 .clip(RoundedCornerShape(10.dp))
                 .shimmer(photoInfo == null)
                 .clickable {
                     if (photoInfo?.id == null) return@clickable
                     onPhotoClick(photoInfo.id)
                 },
-            model = photoInfo?.url
+            model = photoInfo?.let { UnsplashImage(it.rawUrl) }
         )
     }
 }

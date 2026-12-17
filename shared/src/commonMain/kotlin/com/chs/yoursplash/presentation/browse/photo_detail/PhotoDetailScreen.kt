@@ -34,6 +34,7 @@ import com.chs.yoursplash.presentation.base.CollapsingToolbarScaffold
 import com.chs.yoursplash.presentation.base.GradientTopBar
 import com.chs.yoursplash.presentation.base.ItemEmpty
 import com.chs.yoursplash.presentation.base.ShimmerImage
+import com.chs.yoursplash.presentation.base.UnsplashImage
 import com.chs.yoursplash.presentation.base.shimmer
 import com.chs.yoursplash.presentation.browse.BrowseScreens.*
 import com.chs.yoursplash.res.Res
@@ -188,7 +189,7 @@ fun PhotoDetailScreen(
                                     .clickable {
                                         onIntent(PhotoDetailIntent.ClickPhoto(item.id))
                                     },
-                                model = item.url
+                                model = UnsplashImage(item.rawUrl)
                             )
                         }
                     }

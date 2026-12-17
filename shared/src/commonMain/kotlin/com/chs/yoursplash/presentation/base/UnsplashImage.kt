@@ -8,7 +8,7 @@ import com.chs.yoursplash.domain.model.LoadQuality
 
 data class UnsplashImage(
     val rawUrl: String,
-    val loadQuality: LoadQuality
+    val loadQuality: LoadQuality = LoadQuality.Thumb
 )
 
 expect fun PlatformContext.screenWidthPx(): Int
@@ -16,7 +16,7 @@ expect fun PlatformContext.screenWidthPx(): Int
 class UnsplashImageMapper : Mapper<UnsplashImage, String> {
     override fun map(data: UnsplashImage, options: Options): String {
         val screenWidthPx = options.context.screenWidthPx()
-        val width = options.size.width.pxOrElse { screenWidthPx }
+//        val width = options.size.width.pxOrElse { screenWidthPx }
 //        val bucketWidth = ((width + WIDTH_STEP - 1) / WIDTH_STEP) * WIDTH_STEP
         val separator = if ('?' in data.rawUrl) '&' else '?'
         return when (data.loadQuality) {
