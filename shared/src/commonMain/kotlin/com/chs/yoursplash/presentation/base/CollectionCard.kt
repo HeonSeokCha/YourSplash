@@ -126,7 +126,9 @@ private fun CollectionCard(
                     if (collectionInfo == null) return@clickable
                     collectionClickAble(collectionInfo.id)
                 },
-            url = collectionInfo?.previewPhotos?.get(0)?.urls
+            model = collectionInfo?.previewPhotos?.firstOrNull()?.let {
+                UnsplashImage(it.rawUrl!!)
+            }
         )
 
         Column(

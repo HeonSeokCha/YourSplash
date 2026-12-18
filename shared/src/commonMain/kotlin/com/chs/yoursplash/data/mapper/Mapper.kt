@@ -150,10 +150,10 @@ fun ResponseUnSplashTag.toUnSplashTag(): UnSplashTag {
 //    )
 //}
 
-fun ResponseRelatedCollectionPreview.toRelatedCollectionPreview(quality: LoadQuality): RelatedCollectionPreview {
+fun ResponseRelatedCollectionPreview.toRelatedCollectionPreview(): RelatedCollectionPreview {
     return RelatedCollectionPreview(
         id = id,
-        urls = urls.toUnSplashImageUrls(quality),
+        rawUrl = urls.raw,
         blurHash = blurHash
     )
 }
@@ -165,7 +165,7 @@ fun ResponseCollection.toPhotoCollection(quality: LoadQuality): UnSplashCollecti
         totalPhotos = totalPhotos,
         user = user.toUnSplashUser(quality),
         previewPhotos = previewPhotos?.map {
-            it.toRelatedCollectionPreview(quality)
+            it.toRelatedCollectionPreview()
         }
     )
 }
