@@ -119,7 +119,7 @@ fun PhotoDetailScreen(
                             if (state.imageDetailInfo == null) return@clickable
                             onIntent(PhotoDetailIntent.ClickPhotoDetail(state.imageDetailInfo.url))
                         },
-                    model = state.imageDetailInfo?.url
+                    model = state.imageDetailInfo?.let { UnsplashImage(it.rawUrl)}
                 )
 
                 ItemUserInfoFromPhotoDetail(

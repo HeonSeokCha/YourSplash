@@ -206,7 +206,7 @@ class PhotoRepositoryImpl(
         favoritePhotoDao.insertEntity(
             FavoritePhotoEntity(
                 photoId = photoDetail.id,
-                photoUrl = photoDetail.url,
+                photoUrl = photoDetail.rawUrl,
                 photoWidth = photoDetail.width,
                 photoHeight = photoDetail.height,
                 createTime = Clock.System.now().toEpochMilliseconds()

@@ -25,6 +25,7 @@ import com.chs.yoursplash.domain.model.BrowseInfo
 import com.chs.yoursplash.presentation.base.ImageCard
 import com.chs.yoursplash.presentation.base.ItemEmpty
 import com.chs.yoursplash.presentation.base.ShimmerImage
+import com.chs.yoursplash.presentation.base.UnsplashImage
 import com.chs.yoursplash.util.Constants
 import org.jetbrains.compose.resources.stringResource
 
@@ -91,7 +92,7 @@ fun FavoriteScreen(
                             .aspectRatio(favoritePhotoInfo.width.toFloat() / favoritePhotoInfo.height.toFloat())
                             .clip(RoundedCornerShape(10.dp))
                             .clickable { onIntent(FavoriteIntent.ClickPhoto(favoritePhotoInfo.id)) },
-                        url = favoritePhotoInfo.url
+                        model = UnsplashImage(favoritePhotoInfo.url)
                     )
                 }
             }
